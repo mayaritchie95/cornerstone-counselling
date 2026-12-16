@@ -421,3 +421,36 @@
 .appr-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 32px;max-width:900px}
 .appr-list li{position:relative;padding-left:34px;font-size:16px;color:var(--ink);line-height:1.5}
 .appr-list li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:rgba(136,200,197,.2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235aa6a2' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");background-size:13px;background-position:center;background-repeat:no-repeat}
+
+/* ============ service page — grounded layout ============ */
+.sec-head.center{text-align:center;max-width:680px;margin:0 auto 44px}
+.sec-head.center .eyebrow{justify-content:center}
+.sec-head.center .eyebrow::before{display:none}
+
+/* intro */
+.svc-intro{padding:72px 0}
+.svc-intro-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.svc-intro-photo{border-radius:30px 30px 30px 90px;overflow:hidden;box-shadow:var(--sh-lg);aspect-ratio:4/3;background:#cdbfae}
+.svc-intro-photo img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.svc-intro-grid{grid-template-columns:1fr;gap:30px}.svc-intro-photo{border-radius:24px 24px 24px 64px}}
+
+/* info cards (what we work on / what to expect) */
+.info-cards{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:960px;margin:0 auto;align-items:stretch}
+.info-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px 34px;box-shadow:var(--sh-md);display:flex;flex-direction:column}
+.info-card h3{font-size:22px;margin-bottom:20px}
+.info-card .checklist{margin:0}
+.info-card .checklist li{font-size:15.5px}
+.info-card p{color:var(--ink-soft);font-size:16px;line-height:1.7;margin-bottom:16px}
+.info-card.accent{background:linear-gradient(160deg,var(--turquoise),#fff);border-color:rgba(136,200,197,.4)}
+.inline-cta{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;color:var(--gold-deep);margin-top:auto;align-self:flex-start}
+.inline-cta .ico{width:30px;height:30px;background:var(--gold);color:#fff;border-radius:50%;display:grid;place-items:center;transition:.25s var(--ease)}
+.inline-cta:hover .ico{transform:rotate(45deg)}
+@media(max-width:760px){.info-cards{grid-template-columns:1fr}}
+
+/* approach tiles */
+.appr-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:980px;margin:0 auto}
+.appr-tile{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--sh-sm);transition:.3s var(--ease);font-weight:500;font-size:15.5px;color:var(--ink)}
+.appr-tile:hover{transform:translateY(-4px);box-shadow:var(--sh-lg);border-color:rgba(136,200,197,.5)}
+.appr-tile .chk-i{width:22px;height:22px;flex:none;color:#fff;background:var(--teal-deep);border-radius:50%;padding:4px;box-sizing:border-box}
+@media(max-width:860px){.appr-tiles{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.appr-tiles{grid-template-columns:1fr}}
