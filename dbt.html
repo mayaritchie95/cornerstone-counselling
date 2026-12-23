@@ -7,8 +7,9 @@
 <meta name="description" content="DBT-informed therapy balances acceptance and change, teaching practical skills for intense emotions and steadier relationships.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap"></noscript>
 
 </head>
 <body>
@@ -19,7 +20,7 @@
 <header>
   <nav>
     <a href="index.html" class="brand">
-      <span class="mark"><img src="img/logo.png" alt="Cornerstone Counselling logo"></span>
+      <span class="mark"><img src="img/logo.webp" alt="Cornerstone Counselling logo" width="292" height="289" decoding="async"></span>
       <span>Cornerstone<small>Counselling</small></span>
     </a>
     <div class="navlinks">
@@ -103,7 +104,7 @@
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot">
-        <a href="index.html" class="brand"><span class="mark" style="background:#fff;border-radius:10px;padding:4px"><img src="img/logo.png" alt="Cornerstone Counselling logo"></span><span style="color:#FAF8F3">Cornerstone<small style="color:#89a1a8">Counselling</small></span></a>
+        <a href="index.html" class="brand"><span class="mark" style="background:#fff;border-radius:10px;padding:4px"><img src="img/logo.webp" alt="Cornerstone Counselling logo" width="292" height="289" decoding="async"></span><span style="color:#FAF8F3">Cornerstone<small style="color:#89a1a8">Counselling</small></span></a>
         <p style="margin-top:14px">Helping you find solid ground. Compassionate, evidence-based counselling for individuals, couples, youth, and families in Burlington and online across Ontario.</p>
       </div>
       <div class="foot">
@@ -134,7 +135,7 @@
           <strong>CRPO</strong>
           <span>College of Registered Psychotherapists of Ontario · Registered Psychotherapist (Qualifying)</span>
         </div>
-        <img src="img/pt.png" alt="Verified by Psychology Today" style="margin-top:14px;height:36px;width:auto;border-radius:7px">
+        <img src="img/pt.webp" alt="Verified by Psychology Today" style="margin-top:14px;height:36px;width:auto;border-radius:7px" width="420" height="135" loading="lazy" decoding="async">
       </div>
     </div>
     <div class="foot-bottom">
@@ -153,10 +154,37 @@
   var items=document.querySelectorAll('[data-reveal]');
   if(reduce||!('IntersectionObserver' in window)){items.forEach(function(el){el.classList.add('in')});}
   else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:0.12,rootMargin:'0px 0px -8% 0px'});items.forEach(function(el){io.observe(el)});}
-  if(!reduce){var layers=[].slice.call(document.querySelectorAll('[data-par]'));var t=false;
-    function a(){var vh=window.innerHeight;layers.forEach(function(el){var r=el.getBoundingClientRect();var o=(r.top+r.height/2-vh/2)/vh;var sp=parseFloat(el.getAttribute('data-par'))||0.12;el.style.transform='translate3d(0,'+(o*sp*-100).toFixed(1)+'px,0)';});t=false;}
-    function s(){if(!t){t=true;requestAnimationFrame(a);}}
-    window.addEventListener('scroll',s,{passive:true});window.addEventListener('resize',s,{passive:true});a();}
+  if(!reduce){
+    var layers=[].slice.call(document.querySelectorAll('[data-par]')).map(function(el){
+      return {el:el, sp:parseFloat(el.getAttribute('data-par'))||0.12, c:0};
+    });
+    var vh=window.innerHeight, t=false;
+    // READ phase only: cache each layer's document-relative center (no interleaved writes)
+    function measure(){
+      vh=window.innerHeight;
+      var y=window.pageYOffset;
+      for(var i=0;i<layers.length;i++){
+        var L=layers[i], r=L.el.getBoundingClientRect();
+        L.c=r.top+y+r.height/2;           // center, relative to document
+      }
+    }
+    // WRITE phase only: uses cached centers + scrollY, never reads layout
+    function paint(){
+      var y=window.pageYOffset;
+      for(var i=0;i<layers.length;i++){
+        var L=layers[i];
+        var o=(L.c-y-vh/2)/vh;
+        L.el.style.transform='translate3d(0,'+(o*L.sp*-100).toFixed(1)+'px,0)';
+      }
+      t=false;
+    }
+    function s(){if(!t){t=true;requestAnimationFrame(paint);}}
+    function onResize(){measure();s();}
+    window.addEventListener('scroll',s,{passive:true});
+    window.addEventListener('resize',onResize,{passive:true});
+    window.addEventListener('load',onResize);
+    measure();paint();
+  }
 })();
 function sendConsult(f){
   var g=function(n){return (f[n]&&f[n].value||'').trim();};
