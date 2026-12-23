@@ -560,7 +560,7 @@
 </style>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap"></noscript>
-<link rel="preload" as="image" href="img/hero_jeff.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero_jeff_760.webp" imagesrcset="img/hero_jeff_440.webp 440w, img/hero_jeff_760.webp 760w" imagesizes="(max-width:860px) 92vw, 42vw" fetchpriority="high">
 </head>
 <body>
 
@@ -629,9 +629,9 @@
       </div>
     </div>
     <div class="hero-visual" data-reveal="right">
-      <div class="hero-photo"><img src="img/hero_jeff.webp" alt="Jeff Watson, Registered Psychotherapist" width="920" height="1227" decoding="async" fetchpriority="high"></div>
+      <div class="hero-photo"><img src="img/hero_jeff_760.webp" srcset="img/hero_jeff_440.webp 440w, img/hero_jeff_760.webp 760w" sizes="(max-width:860px) 92vw, 42vw" alt="Jeff Watson, Registered Psychotherapist" width="760" height="1014" decoding="async" fetchpriority="high"></div>
       <div class="hero-card">
-        <img class="av" src="img/hero_jeff.webp" alt="Jeff Watson" width="920" height="1227" decoding="async" fetchpriority="high">
+        <img class="av" src="img/jeff_avatar.webp" alt="Jeff Watson" width="96" height="96" loading="lazy" decoding="async">
         <div>
           <div class="n">Jeff Watson, RP</div>
           <div class="r">M.A. Clinical Counselling · ~20 yrs</div>
@@ -1192,39 +1192,6 @@
       items.forEach(function(el){ io.observe(el); });
     }
 
-    // ---- lightweight parallax (rAF-throttled, no forced reflow) ----
-    if(!reduce){
-      var layers = [].slice.call(document.querySelectorAll('[data-par]')).map(function(el){
-        return { el: el, sp: parseFloat(el.getAttribute('data-par')) || 0.12, c: 0 };
-      });
-      var vh = window.innerHeight, ticking = false;
-      // READ phase only — cache each layer's document-relative center
-      function measure(){
-        vh = window.innerHeight;
-        var y = window.pageYOffset;
-        for(var i=0;i<layers.length;i++){
-          var r = layers[i].el.getBoundingClientRect();
-          layers[i].c = r.top + y + r.height/2;
-        }
-      }
-      // WRITE phase only — uses cached centers + scrollY, reads no layout
-      function paint(){
-        var y = window.pageYOffset;
-        for(var i=0;i<layers.length;i++){
-          var L = layers[i], off = (L.c - y - vh/2) / vh;
-          L.el.style.transform = 'translate3d(0,'+(off * L.sp * -100).toFixed(1)+'px,0)';
-        }
-        ticking = false;
-      }
-      function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(paint); } }
-      function onResize(){ measure(); onScroll(); }
-      window.addEventListener('scroll', onScroll, {passive:true});
-      window.addEventListener('resize', onResize, {passive:true});
-      window.addEventListener('load', onResize);
-      // Defer the first measure/paint out of the parse path so it runs after the
-      // browser's initial layout instead of forcing a synchronous reflow.
-      requestAnimationFrame(function(){ measure(); paint(); });
-    }
   })();
 </script>
 </body>
